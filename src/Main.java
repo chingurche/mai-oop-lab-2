@@ -2,14 +2,10 @@ import ad.AdView;
 import ad.creator.AdViewCreator;
 import ad.creator.PhotoAdViewCreator;
 import ad.creator.VideoAdViewCreator;
-import media.Photo;
-import media.Video;
-import media.VideoPlayer;
+import media.*;
 
 import java.io.IOException;
 import java.util.List;
-
-
 
 public class Main {
     public static void clear() {
@@ -25,13 +21,13 @@ public class Main {
         List<AdViewCreator> creators = List.of(
                 new PhotoAdViewCreator(
                         "miratorg.com", "ООО Мираторг", "7701234567", 7,
-        new Photo(), "ФАС бездействует? Вкуснейшее мясо!"),
-        new VideoAdViewCreator(
-                "smeshnie-ceni.com", "ООО Смешные цены", "7701234565", 5,
-        new Video(), new VideoPlayer()),
-        new PhotoAdViewCreator(
-                "mts.com", "ООО МТС", "7701234566", 10,
-        new Photo(), "Сим-карты по скидке 50%!")
+                        new Photo(), "ФАС бездействует? Вкуснейшее мясо!", new PhotoCloseButton()),
+                new VideoAdViewCreator(
+                        "smeshnie-ceni.com", "ООО Смешные цены", "7701234565", 5,
+                        new Video(), new VideoPlayer(), new VideoSkipButton()),
+                new PhotoAdViewCreator(
+                        "mts.com", "ООО МТС", "7701234566", 10,
+                        new Photo(), "Сим-карты по скидке 50%!", new PhotoCloseButton())
         );
 
         clear();
@@ -51,7 +47,7 @@ public class Main {
                     continue;
                 }
 
-                adView.Display();
+                adView.DisplayAll();
             }
         }
     }

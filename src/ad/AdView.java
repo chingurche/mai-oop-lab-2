@@ -11,11 +11,15 @@ public abstract class AdView {
         this.INN = INN;
     }
 
-    protected String getLink() { return link; }
+    protected abstract void DisplayContent();
 
-    protected String getAdvertiser() { return advertiser; }
+    private void DisplayInfo() {
+        System.out.println(link + "↗");
+        System.out.println(advertiser + "    " + "ИНН: " + INN);
+    }
 
-    protected String getINN() { return INN; }
-
-    public abstract void Display();
+    public final void DisplayAll() {
+        DisplayContent();
+        DisplayInfo();
+    }
 }

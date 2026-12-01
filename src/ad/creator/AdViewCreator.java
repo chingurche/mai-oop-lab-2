@@ -18,19 +18,21 @@ public abstract class AdViewCreator {
         this.targetViews = targetViews;
     }
 
-    protected String getLink() { return link; }
-
-    protected String getAdvertiser() { return advertiser; }
-
-    protected String getINN() { return INN; }
-
-    public final AdView Create() {
+    private void IncreaseTotalViews() {
         if (totalViews >= targetViews) {
             throw new IllegalStateException("Лимит показов исчерпан для рекламодателя: " + advertiser);
         }
         totalViews++;
-        return doCreate();
     }
 
     protected abstract AdView doCreate();
+
+    public final AdView Create() {
+        IncreaseTotalViews();
+        return doCreate();
+    }
+
+    protected String getLink() { return link; }
+    protected String getAdvertiser() { return advertiser; }
+    protected String getINN() { return INN; }
 }

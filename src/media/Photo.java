@@ -1,8 +1,6 @@
 package media;
 
 public class Photo {
-    public Photo() {  }
-
     public void Display() {
         System.out.println("""
                 +---------------+
